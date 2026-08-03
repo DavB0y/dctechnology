@@ -275,6 +275,27 @@ async function getDb(): Promise<IDb> {
       const hash = await bcrypt.hash('admin123', 10);
       await pgDb.run('INSERT INTO admin (username, password) VALUES (?, ?)', ['admin', hash]);
     }
+    // Seed certifications
+    const certCount = await pgDb.get('SELECT COUNT(*) as count FROM certifications');
+    if (parseInt(certCount?.count) === 0) {
+      for (const cert of store.certifications) {
+        await pgDb.run('INSERT INTO certifications (title, icon, year, link) VALUES (?, ?, ?, ?)', [cert.title, cert.icon, cert.year, cert.link]);
+      }
+    }
+    // Seed testimonials
+    const tCount = await pgDb.get('SELECT COUNT(*) as count FROM testimonials');
+    if (parseInt(tCount?.count) === 0) {
+      for (const t of store.testimonials) {
+        await pgDb.run('INSERT INTO testimonials (name, role, text, rating, likes, verified) VALUES (?, ?, ?, ?, ?, 1)', [t.name, t.role, t.text, t.rating, t.likes]);
+      }
+    }
+    // Seed settings
+    const sCount = await pgDb.get('SELECT COUNT(*) as count FROM settings');
+    if (parseInt(sCount?.count) === 0) {
+      for (const s of store.settings) {
+        await pgDb.run('INSERT INTO settings (key, value) VALUES (?, ?)', [s.key, s.value]);
+      }
+    }
     _db = pgDb;
   } else {
     console.log('Usando base de datos en memoria...');
