@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#136dec" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#1e3a8a" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#101822" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#136dec" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#136dec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#136dec"/>
+    </linearGradient>
+    <linearGradient id="accentIndigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="strokeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="lineFlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#136dec" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020617" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#3b82f6" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Subtle background grid and glow -->
+  <rect width="600" height="600" rx="28" fill="#0f1722"/>
+  <rect width="600" height="600" rx="28" fill="url(#grid)"/>
+  <circle cx="300" cy="300" r="270" fill="url(#bgGlow)"/>
+
+  <!-- Concentric architectural orbit rings -->
+  <circle cx="300" cy="300" r="195" stroke="#3b82f6" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="6 8"/>
+  <circle cx="300" cy="300" r="142" stroke="#60a5fa" stroke-opacity="0.18" stroke-width="1.2"/>
+  <circle cx="300" cy="300" r="92" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 6"/>
+
+  <!-- Connection paths from central core to modules -->
+  <g stroke="url(#lineFlow)" stroke-width="2" stroke-linecap="round">
+    <path d="M300 300 L150 155" stroke-opacity="0.65"/>
+    <path d="M300 300 L452 155" stroke-opacity="0.65"/>
+    <path d="M300 300 L145 435" stroke-opacity="0.65"/>
+    <path d="M300 300 L452 435" stroke-opacity="0.65"/>
+    <path d="M150 155 Q300 110 452 155" stroke-opacity="0.28" stroke-dasharray="5 5"/>
+    <path d="M145 435 Q300 495 452 435" stroke-opacity="0.28" stroke-dasharray="5 5"/>
+  </g>
+
+  <!-- Animated signal dots along lines -->
+  <circle cx="225" cy="227" r="4" fill="#38bdf8" filter="url(#glow)"/>
+  <circle cx="376" cy="227" r="4" fill="#60a5fa" filter="url(#glow)"/>
+  <circle cx="222" cy="367" r="4" fill="#34d399" filter="url(#glow)"/>
+  <circle cx="376" cy="367" r="4" fill="#818cf8" filter="url(#glow)"/>
+
+  <!-- Central Core: Digital Architecture Hub -->
+  <circle cx="300" cy="300" r="68" fill="url(#coreGlow)"/>
+  <g filter="url(#softShadow)">
+    <polygon points="300,236 355,268 355,332 300,364 245,332 245,268" fill="url(#glassCard)" stroke="url(#accentBlue)" stroke-width="2"/>
+    <polygon points="300,256 338,278 338,322 300,344 262,322 262,278" fill="#136dec" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2"/>
+    <!-- Inner cube / architecture layers -->
+    <path d="M300 272 L324 286 L300 300 L276 286 Z" fill="url(#accentBlue)"/>
+    <path d="M276 286 L300 300 L300 326 L276 312 Z" fill="#1d4ed8" fill-opacity="0.85"/>
+    <path d="M324 286 L300 300 L300 326 L324 312 Z" fill="#0ea5e9" fill-opacity="0.8"/>
+  </g>
+
+  <!-- TOP-LEFT CARD: Automatizaciones & Bots -->
+  <g filter="url(#softShadow)">
+    <rect x="46" y="76" width="188" height="122" rx="18" fill="url(#glassCard)" stroke="url(#strokeGlow)" stroke-width="1.5"/>
+    <!-- Bot icon badge -->
+    <rect x="64" y="94" width="42" height="42" rx="12" fill="url(#accentBlue)" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <rect x="75" y="109" width="20" height="15" rx="5" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="81" cy="116" r="1.8" fill="#38bdf8"/>
+    <circle cx="89" cy="116" r="1.8" fill="#38bdf8"/>
+    <path d="M85 104 L85 109" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Status pill -->
+    <rect x="158" y="98" width="58" height="20" rx="10" fill="#10b981" fill-opacity="0.16"/>
+    <circle cx="171" cy="108" r="3.5" fill="#34d399"/>
+    <rect x="180" y="105" width="26" height="6" rx="3" fill="#34d399" fill-opacity="0.7"/>
+    <!-- Chat / workflow bars -->
+    <rect x="64" y="150" width="112" height="10" rx="5" fill="#60a5fa" fill-opacity="0.45"/>
+    <rect x="64" y="168" width="146" height="8" rx="4" fill="#94a3b8" fill-opacity="0.25"/>
+    <rect x="114" y="182" width="96" height="6" rx="3" fill="#38bdf8" fill-opacity="0.45"/>
+  </g>
+
+  <!-- TOP-RIGHT CARD: Cloud Backup & Ciberseguridad -->
+  <g filter="url(#softShadow)">
+    <rect x="366" y="76" width="188" height="122" rx="18" fill="url(#glassCard)" stroke="url(#strokeGlow)" stroke-width="1.5"/>
+    <!-- Cloud + Shield badge -->
+    <rect x="384" y="94" width="42" height="42" rx="12" fill="url(#accentIndigo)" fill-opacity="0.22" stroke="#60a5fa" stroke-opacity="0.45"/>
+    <path d="M405 104 L415 108 V116 C415 121 411 125 405 127 C399 125 395 121 395 116 V108 Z" stroke="#60a5fa" stroke-width="2" fill="#136dec" fill-opacity="0.25"/>
+    <path d="M401 116 L404 119 L410 113" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Sync bars -->
+    <rect x="440" y="100" width="88" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.55"/>
+    <rect x="440" y="116" width="64" height="6" rx="3" fill="#60a5fa" fill-opacity="0.4"/>
+    <!-- Progress bar -->
+    <rect x="384" y="152" width="152" height="10" rx="5" fill="#1e293b"/>
+    <rect x="384" y="152" width="128" height="10" rx="5" fill="url(#accentBlue)"/>
+    <!-- Check pills -->
+    <circle cx="392" cy="178" r="5" fill="#34d399" fill-opacity="0.85"/>
+    <rect x="404" y="175" width="48" height="6" rx="3" fill="#94a3b8" fill-opacity="0.3"/>
+    <circle cx="468" cy="178" r="5" fill="#38bdf8" fill-opacity="0.85"/>
+    <rect x="480" y="175" width="46" height="6" rx="3" fill="#94a3b8" fill-opacity="0.3"/>
+  </g>
+
+  <!-- BOTTOM-LEFT CARD: Soporte & Optimización TI -->
+  <g filter="url(#softShadow)">
+    <rect x="46" y="388" width="188" height="132" rx="18" fill="url(#glassCard)" stroke="url(#strokeGlow)" stroke-width="1.5"/>
+    <!-- Performance gauge -->
+    <circle cx="90" cy="436" r="24" stroke="#1e293b" stroke-width="7"/>
+    <path d="M90 412 A24 24 0 1 1 68 446" stroke="url(#accentGreen)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="90" cy="436" r="4" fill="#34d399"/>
+    <!-- Metrics bars -->
+    <rect x="130" y="416" width="84" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.55"/>
+    <rect x="130" y="432" width="60" height="7" rx="3.5" fill="#34d399" fill-opacity="0.65"/>
+    <rect x="130" y="446" width="76" height="7" rx="3.5" fill="#38bdf8" fill-opacity="0.45"/>
+    <!-- Mini terminal / hardware status -->
+    <rect x="64" y="476" width="152" height="28" rx="8" fill="#0b121c" stroke="#282f39"/>
+    <path d="M76 486 L82 490 L76 494" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="89" y="487" width="68" height="6" rx="3" fill="#60a5fa" fill-opacity="0.6"/>
+    <rect x="164" y="487" width="38" height="6" rx="3" fill="#34d399" fill-opacity="0.6"/>
+  </g>
+
+  <!-- BOTTOM-RIGHT CARD: Seguimiento de Proyectos & Reportes -->
+  <g filter="url(#softShadow)">
+    <rect x="366" y="388" width="188" height="132" rx="18" fill="url(#glassCard)" stroke="url(#strokeGlow)" stroke-width="1.5"/>
+    <!-- Header dots -->
+    <circle cx="386" cy="408" r="3.5" fill="#38bdf8"/>
+    <circle cx="398" cy="408" r="3.5" fill="#60a5fa"/>
+    <circle cx="410" cy="408" r="3.5" fill="#34d399"/>
+    <!-- Bar / milestone chart -->
+    <rect x="386" y="468" width="18" height="28" rx="5" fill="#1e3a8a"/>
+    <rect x="414" y="454" width="18" height="42" rx="5" fill="#1d4ed8"/>
+    <rect x="442" y="442" width="18" height="54" rx="5" fill="#136dec"/>
+    <rect x="470" y="428" width="18" height="68" rx="5" fill="#38bdf8"/>
+    <rect x="498" y="418" width="18" height="78" rx="5" fill="url(#accentBlue)"/>
+    <!-- Trend line -->
+    <path d="M392 460 L422 444 L450 434 L478 418 L510 408" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="510" cy="408" r="4.5" fill="#34d399" filter="url(#glow)"/>
+    <!-- Milestone progress bar -->
+    <rect x="386" y="502" width="146" height="5" rx="2.5" fill="#1e293b"/>
+    <rect x="386" y="502" width="108" height="5" rx="2.5" fill="#60a5fa"/>
+  </g>
+
+  <!-- Subtle corner accent nodes -->
+  <circle cx="300" cy="105" r="5" fill="#38bdf8" fill-opacity="0.7"/>
+  <circle cx="300" cy="495" r="5" fill="#60a5fa" fill-opacity="0.7"/>
+  <circle cx="105" cy="300" r="5" fill="#60a5fa" fill-opacity="0.7"/>
+  <circle cx="495" cy="300" r="5" fill="#38bdf8" fill-opacity="0.7"/>
+</svg>
