@@ -105,9 +105,6 @@ const Hero: React.FC = () => {
               <span className="block text-5xl sm:text-6xl xl:text-[68px] font-black bg-gradient-to-r from-white via-blue-100 to-primary-400 bg-clip-text text-transparent">
                 DC Technology
               </span>
-              <span className="block text-xl sm:text-2xl md:text-[26px] font-semibold text-slate-200 mt-3 tracking-tight">
-                Soporte, Soluciones TI & Digital Architecture
-              </span>
             </h1>
 
             {/* Subtitle */}
