@@ -6,7 +6,7 @@ const Experience: React.FC = () => {
   const items = [
     {
       role: "Practicante en Digital Architecture",
-      company: "NTT DATA Europe & Latam – Contrato de prácticas",
+      company: "NTT DATA Europe & Latam",
       period: "Feb 2026 – Ago 2026",
       desc: [
         "Desarrollo de automatizaciones y bots: Diseñé, probé y documenté soluciones conversacionales orientadas a la atención de incidentes y la optimización de procesos internos.",
