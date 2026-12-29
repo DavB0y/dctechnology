@@ -78,7 +78,6 @@ const defaultReviews: Review[] = [
 const Testimonials: React.FC = () => {
   const [reviews, setReviews] = React.useState<Review[]>(defaultReviews);
   const [startIndex, setStartIndex] = React.useState(0);
-  const [likedKeys, setLikedKeys] = React.useState<string[]>([]);
 
   // Estados para formulario de testimonio
   const [isFormOpen, setIsFormOpen] = React.useState(false);
@@ -111,11 +110,6 @@ const Testimonials: React.FC = () => {
     };
 
     fetchTestimonials();
-
-    if (typeof window !== "undefined") {
-      const keys = JSON.parse(localStorage.getItem("liked_keys") || "[]");
-      setLikedKeys(keys);
-    }
   }, []);
 
   const handleSubmitTestimonial = async (e: React.FormEvent) => {
@@ -189,47 +183,6 @@ const Testimonials: React.FC = () => {
   };
 
   const visibleReviews = reviews.slice(startIndex, startIndex + itemsPerPage);
-
-  const handleLike = async (reviewId: number | undefined, reviewName: string) => {
-    if (typeof window === "undefined") return;
-
-    // Usar id cuando existe, si no usar nombre como clave única anti-spam
-    const likeKey = reviewId !== undefined ? `id_${reviewId}` : `name_${reviewName}`;
-
-    if (likedKeys.includes(likeKey)) return;
-
-    const newLiked = [...likedKeys, likeKey];
-
-    if (reviewId !== undefined) {
-      try {
-        const response = await fetch(`/api/testimonials/${reviewId}/like`, {
-          method: 'POST',
-        });
-        if (response.ok) {
-          const updated = reviews.map((review) =>
-            review.id === reviewId
-              ? { ...review, likes: review.likes + 1 }
-              : review
-          );
-          setReviews(updated);
-          localStorage.setItem("liked_keys", JSON.stringify(newLiked));
-          setLikedKeys(newLiked);
-        }
-      } catch (err) {
-        console.error("Error sending like:", err);
-      }
-    } else {
-      // Fallback local (cuando no hay id — reviews del defaultReviews)
-      const updated = reviews.map((review) =>
-        review.name === reviewName
-          ? { ...review, likes: review.likes + 1 }
-          : review
-      );
-      setReviews(updated);
-      localStorage.setItem("liked_keys", JSON.stringify(newLiked));
-      setLikedKeys(newLiked);
-    }
-  };
 
 
   return (
@@ -309,32 +262,6 @@ const Testimonials: React.FC = () => {
                     <p className="text-dark-text leading-relaxed italic relative z-10 flex-1">
                       "{rev.text}"
                     </p>
-
-                    <div className="pt-6 border-t border-dark-border flex justify-between items-center relative z-10">
-                      {(() => {
-                        const isLiked = likedKeys.includes(rev.id !== undefined ? `id_${rev.id}` : `name_${rev.name}`);
-                        return (
-                          <button
-                            type="button"
-                            aria-label={`Dar me gusta al testimonio de ${rev.name}`}
-                            aria-pressed={isLiked}
-                            className={`flex items-center gap-2 cursor-pointer transition-colors ${
-                              isLiked ? "text-primary-500 hover:text-primary-600" : "text-dark-text hover:text-white"
-                            }`}
-                            onClick={() => handleLike(rev.id, rev.name)}
-                          >
-                            <span className={`material-symbols-outlined text-lg ${isLiked ? "filled-icon" : ""}`}>
-                              thumb_up
-                            </span>
-                            <span className="text-xs font-bold">{rev.likes}</span>
-                          </button>
-                        );
-                      })()}
-
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
-                        Verificado
-                      </span>
-                    </div>
                   </motion.div>
                 ))}
               </motion.div>
