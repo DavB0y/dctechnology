@@ -50,6 +50,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
   const [msgSuccess, setMsgSuccess] = useState('');
 
   useEffect(() => {
+    if (!error) return;
+    const timer = setTimeout(() => setError(''), 4000);
+    return () => clearTimeout(timer);
+  }, [error]);
+
+  useEffect(() => {
     if (token) {
       fetchData();
     }
@@ -245,9 +251,17 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               initial={{ opacity: 0, y: -20 }} 
               animate={{ opacity: 1, y: 0 }} 
               exit={{ opacity: 0 }}
-              className="absolute top-20 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-red-500/25 border border-red-500 text-red-300 text-sm font-bold shadow-lg z-50"
+              className="absolute top-20 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-red-500/25 border border-red-500 text-red-300 text-sm font-bold shadow-lg z-50 flex items-center gap-3"
             >
-              {error}
+              <span>{error}</span>
+              <button
+                type="button"
+                aria-label="Cerrar error"
+                onClick={() => setError('')}
+                className="text-red-200 hover:text-white leading-none"
+              >
+                ×
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
@@ -301,10 +315,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           </div>
         ) : (
           /* 2. MODO DASHBOARD REGISTRADO */
-          <div className="flex-1 flex overflow-hidden">
+          <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
             {/* Sidebar de navegación */}
-            <div className="w-64 border-r border-dark-border flex flex-col justify-between bg-dark-bg/20">
-              <div className="p-4 flex flex-col gap-2">
+            <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-dark-border flex flex-col justify-between bg-dark-bg/20 shrink-0">
+              <div className="p-3 md:p-4 flex flex-row md:flex-col gap-2 overflow-x-auto">
                 {[
                   { id: 'settings', label: 'Enlaces de Drive', icon: 'link' },
                   { id: 'certs', label: 'Certificaciones', icon: 'verified' },
@@ -338,7 +352,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
             </div>
 
             {/* Contenedor de contenido de la pestaña */}
-            <div className="flex-1 p-8 overflow-y-auto bg-dark-bg/10">
+            <div className="flex-1 p-4 md:p-8 overflow-y-auto bg-dark-bg/10">
               
               {/* PESTAÑA 1: SETTINGS */}
               {activeTab === 'settings' && (

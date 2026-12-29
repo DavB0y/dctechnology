@@ -72,12 +72,20 @@ const Experience: React.FC = () => {
 
                   <ul className="space-y-4 mb-8">
                     {item.desc.map((bullet, bIdx) => {
-                      const [title, text] = bullet.split(': ');
+                      const sepIndex = bullet.indexOf(': ');
+                      const title = sepIndex !== -1 ? bullet.slice(0, sepIndex) : bullet;
+                      const text = sepIndex !== -1 ? bullet.slice(sepIndex + 2) : '';
                       return (
                         <li key={bIdx} className="flex items-start gap-3">
                           <span className="material-symbols-outlined text-primary-500 mt-0.5">check_circle</span>
                           <p className="text-dark-text leading-relaxed">
-                            <strong className="text-white">{title}:</strong> {text}
+                            {sepIndex !== -1 ? (
+                              <>
+                                <strong className="text-white">{title}:</strong> {text}
+                              </>
+                            ) : (
+                              text || title
+                            )}
                           </p>
                         </li>
                       );

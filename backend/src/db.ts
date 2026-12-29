@@ -203,9 +203,9 @@ async function initDb(db: IDatabase, isPostgres: boolean) {
 async function seedAdmin(db: IDatabase) {
   const adminCount = await db.get('SELECT COUNT(*) as count FROM admin');
   if (parseInt(adminCount.count) === 0) {
-    const passwordHash = await bcrypt.hash('admin123', 10);
+    const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10);
     await db.run('INSERT INTO admin (username, password) VALUES (?, ?)', ['admin', passwordHash]);
-    console.log('Semilla de Admin creada con éxito (usuario: admin, contraseña: admin123)');
+    console.log('Semilla de Admin creada con éxito.');
   }
 }
 

@@ -20,7 +20,7 @@ const defaultCerts: Cert[] = [
 ];
 
 const Certifications: React.FC = () => {
-  const [certs, setCerts] = React.useState<Cert[]>([]);
+  const [certs, setCerts] = React.useState<Cert[]>(defaultCerts);
 
   React.useEffect(() => {
     const fetchCerts = async () => {
@@ -56,7 +56,7 @@ const Certifications: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {certs.map((cert, idx) => (
               <motion.div
-                key={idx}
+                key={cert.id ?? cert.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

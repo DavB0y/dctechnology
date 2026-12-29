@@ -76,7 +76,7 @@ const defaultReviews: Review[] = [
 ];
 
 const Testimonials: React.FC = () => {
-  const [reviews, setReviews] = React.useState<Review[]>([]);
+  const [reviews, setReviews] = React.useState<Review[]>(defaultReviews);
   const [startIndex, setStartIndex] = React.useState(0);
   const [likedKeys, setLikedKeys] = React.useState<string[]>([]);
 
@@ -246,14 +246,16 @@ const Testimonials: React.FC = () => {
           <div className="relative">
             <button
               onClick={prevReviews}
-              className="hidden md:flex absolute left-[-50px] top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full border border-dark-border bg-dark-card text-white hover:border-primary-500 hover:text-primary-500 transition"
+              aria-label="Testimonios anteriores"
+              className="hidden md:flex absolute left-2 xl:left-[-50px] top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full border border-dark-border bg-dark-card/90 text-white hover:border-primary-500 hover:text-primary-500 transition"
             >
               <span className="material-symbols-outlined">chevron_left</span>
             </button>
 
             <button
               onClick={nextReviews}
-              className="hidden md:flex absolute right-[-50px] top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full border border-dark-border bg-dark-card text-white hover:border-primary-500 hover:text-primary-500 transition"
+              aria-label="Siguientes testimonios"
+              className="hidden md:flex absolute right-2 xl:right-[-50px] top-1/2 -translate-y-1/2 z-10 w-11 h-11 items-center justify-center rounded-full border border-dark-border bg-dark-card/90 text-white hover:border-primary-500 hover:text-primary-500 transition"
             >
               <span className="material-symbols-outlined">chevron_right</span>
             </button>
@@ -269,7 +271,7 @@ const Testimonials: React.FC = () => {
               >
                 {visibleReviews.map((rev, idx) => (
                   <motion.div
-                    key={`${rev.name}-${idx}`}
+                    key={rev.id ?? rev.name}
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3 }}
@@ -312,7 +314,10 @@ const Testimonials: React.FC = () => {
                       {(() => {
                         const isLiked = likedKeys.includes(rev.id !== undefined ? `id_${rev.id}` : `name_${rev.name}`);
                         return (
-                          <div
+                          <button
+                            type="button"
+                            aria-label={`Dar me gusta al testimonio de ${rev.name}`}
+                            aria-pressed={isLiked}
                             className={`flex items-center gap-2 cursor-pointer transition-colors ${
                               isLiked ? "text-primary-500 hover:text-primary-600" : "text-dark-text hover:text-white"
                             }`}
@@ -322,7 +327,7 @@ const Testimonials: React.FC = () => {
                               thumb_up
                             </span>
                             <span className="text-xs font-bold">{rev.likes}</span>
-                          </div>
+                          </button>
                         );
                       })()}
 
@@ -338,6 +343,7 @@ const Testimonials: React.FC = () => {
             <div className="flex justify-center gap-3 mt-6 md:hidden">
               <button
                 onClick={prevReviews}
+                aria-label="Testimonios anteriores"
                 className="w-11 h-11 rounded-full border border-dark-border bg-dark-card text-white hover:border-primary-500 hover:text-primary-500 transition"
               >
                 <span className="material-symbols-outlined">chevron_left</span>
@@ -345,6 +351,7 @@ const Testimonials: React.FC = () => {
 
               <button
                 onClick={nextReviews}
+                aria-label="Siguientes testimonios"
                 className="w-11 h-11 rounded-full border border-dark-border bg-dark-card text-white hover:border-primary-500 hover:text-primary-500 transition"
               >
                 <span className="material-symbols-outlined">chevron_right</span>
@@ -440,9 +447,8 @@ const Testimonials: React.FC = () => {
                             {/* Icono */}
                             <span
                               className={`material-symbols-outlined text-[36px] leading-none select-none pointer-events-none ${
-                                isFull ? 'filled-icon' : isHalf ? 'filled-icon' : ''
+                                isFull || isHalf ? 'filled-icon' : ''
                               }`}
-                              style={isHalf ? { fontVariationSettings: "'FILL' 1", clipPath: 'inset(0 50% 0 0)', WebkitClipPath: 'inset(0 50% 0 0)' } : {}}
                             >
                               {isHalf ? 'star_half' : 'star'}
                             </span>

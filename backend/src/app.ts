@@ -127,12 +127,24 @@ app.post('/api/testimonials', async (req: Request, res: Response) => {
     res.status(400).json({ error: 'Faltan campos obligatorios para el testimonio.' });
     return;
   }
+  const cleanName = String(name).trim();
+  const cleanRole = String(role).trim();
+  const cleanText = String(text).trim();
+  const numericRating = Number(rating);
+  if (!cleanName || !cleanRole || !cleanText || cleanName.length > 100 || cleanRole.length > 100 || cleanText.length > 1000) {
+    res.status(400).json({ error: 'Revisa la longitud de los campos enviados.' });
+    return;
+  }
+  if (!Number.isFinite(numericRating) || numericRating < 1 || numericRating > 5) {
+    res.status(400).json({ error: 'La calificación debe estar entre 1 y 5.' });
+    return;
+  }
 
   try {
     const db = await getDb();
     await db.run(
       'INSERT INTO testimonials (name, role, text, rating, likes, verified) VALUES (?, ?, ?, ?, 0, 1)',
-      [name, role, text, rating]
+      [cleanName, cleanRole, cleanText, numericRating]
     );
     res.status(201).json({ message: 'Testimonio registrado con éxito. ¡Gracias!' });
   } catch (error: any) {

@@ -10,6 +10,10 @@ import pg from 'pg';
 
 const app = express();
 const JWT_SECRET = process.env.JWT_SECRET || 'DContreras123!';
+if (!process.env.JWT_SECRET) {
+  console.warn('[SECURITY] JWT_SECRET no está definido en variables de entorno; usando valor por defecto.');
+}
+const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 
 app.use(cors());
 app.use(express.json());
@@ -44,7 +48,7 @@ interface IDb {
 }
 
 // ── Implementación en memoria ──────────────────────────────────────────────────
-const hashAdmin = bcrypt.hashSync('admin123', 10);
+const hashAdmin = bcrypt.hashSync(DEFAULT_ADMIN_PASSWORD, 10);
 
 const store = {
   admin: [{ id: 1, username: 'admin', password: hashAdmin }],
@@ -168,7 +172,9 @@ class MemoryDb implements IDb {
 
   async all(sql: string, params: any[] = []): Promise<any[]> {
     const s = sql.trim().toLowerCase();
-    if (s.includes('from certifications')) return [...store.certifications].reverse();
+  if (s.includes('from certifications')) {
+      return [...store.certifications].sort((a, b) => b.year.localeCompare(a.year) || b.id - a.id);
+    }
     if (s.includes('from testimonials')) return store.testimonials.filter(t => t.verified === 1).reverse();
     if (s.includes('from contacts')) return [...store.contacts].reverse();
     if (s.includes('from settings')) return [...store.settings];
@@ -272,7 +278,7 @@ async function getDb(): Promise<IDb> {
     // Seed admin
     const admin = await pgDb.get('SELECT COUNT(*) as count FROM admin');
     if (parseInt(admin?.count) === 0) {
-      const hash = await bcrypt.hash('admin123', 10);
+      const hash = await bcrypt.hash(DEFAULT_ADMIN_PASSWORD, 10);
       await pgDb.run('INSERT INTO admin (username, password) VALUES (?, ?)', ['admin', hash]);
     }
     // Seed certifications
@@ -352,10 +358,25 @@ app.get('/api/testimonials', async (_req, res: Response) => {
 
 app.post('/api/testimonials', async (req: Request, res: Response) => {
   const { name, role, text, rating } = req.body;
-  if (!name || !role || !text || rating === undefined) { res.status(400).json({ error: 'Faltan campos obligatorios.' }); return; }
+  if (!name || !role || !text || rating === undefined) {
+    res.status(400).json({ error: 'Faltan campos obligatorios.' });
+    return;
+  }
+  const cleanName = String(name).trim();
+  const cleanRole = String(role).trim();
+  const cleanText = String(text).trim();
+  const numericRating = Number(rating);
+  if (!cleanName || !cleanRole || !cleanText || cleanName.length > 100 || cleanRole.length > 100 || cleanText.length > 1000) {
+    res.status(400).json({ error: 'Revisa la longitud de los campos enviados.' });
+    return;
+  }
+  if (!Number.isFinite(numericRating) || numericRating < 1 || numericRating > 5) {
+    res.status(400).json({ error: 'La calificación debe estar entre 1 y 5.' });
+    return;
+  }
   try {
     const db = await getDb();
-    await db.run('INSERT INTO testimonials (name, role, text, rating, likes, verified) VALUES (?, ?, ?, ?, 0, 1)', [name, role, text, rating]);
+    await db.run('INSERT INTO testimonials (name, role, text, rating, likes, verified) VALUES (?, ?, ?, ?, 0, 1)', [cleanName, cleanRole, cleanText, numericRating]);
     res.status(201).json({ message: '¡Testimonio registrado con éxito! Gracias.' });
   } catch (e: any) { res.status(500).json({ error: e.message }); }
 });

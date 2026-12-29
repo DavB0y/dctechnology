@@ -11,7 +11,7 @@ const Footer: React.FC<FooterProps> = ({ onAdminClick }) => {
       <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col items-center">
         <div className="flex flex-col items-center gap-4 text-center">
           <p className="text-dark-text text-sm">
-            © 2023 Davide Contreras Huerta. Todos los derechos reservados.
+            © {new Date().getFullYear()} Davide Contreras Huerta. Todos los derechos reservados.
           </p>
           {onAdminClick && (
             <button
