@@ -5,6 +5,18 @@ import { motion } from 'framer-motion';
 const Experience: React.FC = () => {
   const items = [
     {
+      role: "Practicante en Digital Architecture",
+      company: "NTT DATA Europe & Latam – Contrato de prácticas",
+      period: "Feb 2026 – Ago 2026",
+      desc: [
+        "Desarrollo de automatizaciones y bots: Diseñé, probé y documenté soluciones conversacionales orientadas a la atención de incidentes y la optimización de procesos internos.",
+        "Seguimiento de proyectos: Apoyé en la actualización de cronogramas mediante Microsoft Project y consolidé avances de distintas líneas de trabajo para facilitar el seguimiento de actividades e hitos.",
+        "Soporte en comités de seguimiento: Elaboré reportes periódicos y presentaciones ejecutivas sobre el estado de los proyectos, los riesgos identificados y el cumplimiento de hitos, contribuyendo a la toma de decisiones."
+      ],
+      tags: ["Digital Architecture", "Automatización", "Bots", "Microsoft Project", "Reportes Ejecutivos"],
+      current: false
+    },
+    {
       role: "Técnico de Soporte TI",
       company: "Independiente",
       period: "Mar 2023 – Presente",
